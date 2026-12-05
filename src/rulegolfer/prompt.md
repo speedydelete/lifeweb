@@ -103,10 +103,6 @@ Classify and evaluate discoveries using these definitions:
 * Do not confuse the numbers with the number of transitions. For instance, B/S6 has LESS survival transitions than B/S4. (Of course, don't use either of these rules, because they have no birth transitions.)
 * Come up with heuristics while attempting to find rules.
 
-# 5. INTERESTING RULES
+# 6. RULESPACES
 
-* `B3/S23` - Conway's Game of Life
-* `B3/S23-a5` - Travelling Ts
-* `B3/S23-q4i` - Tables
-* `B2ce/S1` - unnnamed
-* `B2-ak5j/S12-k` - unnamed
+INT rules are grouped into categories called "rulespaces". These have a minimum and maximum rule. For instance, the entire INT rulespace goes from `B/S` to `B12345678/S012345678`.
