@@ -142,24 +142,25 @@ export function getApgcode(type: PatternType): string {
         }
         return type.phases[type.stabilizedAt].shrinkToFit().toCanonicalApgcode(type.period, prefix);
     } else {
-        let sumX = 0;
-        let sumX2 = 0;
+        let n = 0;
+        let sumLogX = 0;
+        let sumLogX2 = 0;
         let sumLogY = 0;
-        let sumXLogY = 0;
+        let sumLogXLogY = 0;
         for (let i = 0; i < type.pops.length; i++) {
-            if (type.pops[i] === 0) {
+            if (type.pops[i] <= 0) {
                 continue;
             }
-            let x = i;
+            let x = Math.log(i + 1);
             let y = Math.log(type.pops[i]);
-            sumX += x;
-            sumX2 += x * x;
+            n++;
+            sumLogX += x;
+            sumLogX2 += x * x;
             sumLogY += y;
-            sumXLogY += x * y;
+            sumLogXLogY += x * y;
         }
-        let denominator = type.pops.length * sumX2 - sumX * sumX;
-        let logA = (type.pops.length * sumXLogY - sumX * sumLogY) / denominator;
-        let power = Math.exp(logA);
+        let denominator = n * sumLogX2 - sumLogX * sumLogX;
+        let power = (n * sumLogXLogY - sumLogX * sumLogY) / denominator;
         type.power = power;
         if (power < 1.15) {
             return 'PATHOLOGICAL';

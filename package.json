@@ -10,6 +10,9 @@
         "src",
         "lib"
     ],
+    "dependencies": {
+        "@babel/parser": "^8.0.4"
+    },
     "devDependencies": {
         "@types/node": "^26.1.1",
         "typescript": "^7.0.2"
@@ -68,8 +71,5 @@
             "./rulespaces.c": "src/vls/rulespaces.c",
             "./search.c": "src/vls/search.c"
         }
-    },
-    "dependencies": {
-        "@babel/parser": "^8.0.4"
     }
 }
