@@ -202,12 +202,15 @@ async function getAndRunMessage(): Promise<boolean> {
             } else {
                 result = `Error: GeneralError: Unknown tool: '${call.function.name}'`;
             }
-            console.log(`\x1b[94mTool result:\n${result}\x1b[0m\n`);
+            console.log(`\x1b[94mTool result:\n${result}\x1b[0m`);
             messages.push({
                 role: 'tool',
                 tool_name: call.function.name,
                 content: result,
             });
+        }
+        if (calls.length > 0) {
+            process.stdout.write('\n');
         }
     }
     return false;

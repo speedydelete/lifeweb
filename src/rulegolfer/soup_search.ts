@@ -181,10 +181,10 @@ function getDescription(p: MAPPattern, type: PatternType): string {
     } else {
         // add in the power value if possible
         getApgcode(type);
-        if (type.power !== undefined) {
-            return `unknown (power = ${type.power}, population = ${p.population})`;
+        if (type.power !== undefined && !Number.isNaN(type.power)) {
+            return `unknown (power = ${type.power})`;
         } else {
-            return `unknown (population = ${p.population})`;
+            return `unknown`;
         }
     }
 }
@@ -227,7 +227,7 @@ async function censusSoup(data: StabilizeResult, knots: Uint8Array): Promise<Sou
         }
         let apgcode = getApgcode(type);
         let key = getDescription(p, type);
-        if (apgcode.startsWith('x') || apgcode.startsWith('y')) {
+        if (key.includes('oscillator') || key.includes('spaceship')) {
             key = `${key} (id_${apgcode.slice(apgcode.indexOf('_') + 1)})`;
         }
         if (key in objects) {

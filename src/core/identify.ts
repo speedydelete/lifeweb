@@ -148,11 +148,12 @@ export function getApgcode(type: PatternType): string {
         let sumLogY = 0;
         let sumLogXLogY = 0;
         for (let i = 0; i < type.pops.length; i++) {
-            if (type.pops[i] <= 0) {
+            let val = type.pops[i];
+            if (!Number.isFinite(val) || val <= 0) {
                 continue;
             }
             let x = Math.log(i + 1);
-            let y = Math.log(type.pops[i]);
+            let y = Math.log(val);
             n++;
             sumLogX += x;
             sumLogX2 += x * x;
@@ -160,7 +161,12 @@ export function getApgcode(type: PatternType): string {
             sumLogXLogY += x * y;
         }
         let denominator = n * sumLogX2 - sumLogX * sumLogX;
-        let power = (n * sumLogXLogY - sumLogX * sumLogY) / denominator;
+        let power: number;
+        if (n < 2 || denominator === 0) {
+            power = 0;
+        } else {
+            power = (n * sumLogXLogY - sumLogX * sumLogY) / denominator;
+        }
         type.power = power;
         if (power < 1.15) {
             return 'PATHOLOGICAL';
