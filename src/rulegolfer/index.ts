@@ -9,7 +9,7 @@ import {RuleError, MAPPattern, createMAPPattern} from '../core/index.js';
 import {DEFAULT_SOUP_COUNT, soupSearch} from './soup_search.js';
 
 
-const MODEL = 'qwen3.5:4b';
+const MODEL = process.argv[2];
 
 const OPTIONS: Partial<Options> = {
     temperature: 0.2,

@@ -34,12 +34,8 @@ async function stabilize(p: MAPPattern): Promise<StabilizeResult> {
     let maxPeriod = 6;
     let pops: number[] = [];
     for (let i = 0; i < MAX_GENERATIONS; i++) {
-        if (i % 64 === 0) {
-            await Promise.resolve();
-        }
         p.runGeneration();
         let pop = p.population;
-        await Promise.resolve();
         if (pop > MAX_POPULATION) {
             return {p, type: 'explosive'};
         }
@@ -206,9 +202,6 @@ async function censusSoup(data: StabilizeResult, knots: Uint8Array): Promise<Sou
     let objs: [MAPPattern, PatternType][] = [];
     let found = false;
     for (let i = 0; i < SEPARATOR_GENERATIONS; i++) {
-        if (i % 4 === 0) {
-            await Promise.resolve();
-        }
         let reassigned = sep.runGeneration();
         let reassigned2 = sep.resolveKnots();
         if (reassigned || reassigned2) {
