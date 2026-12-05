@@ -305,5 +305,5 @@ Average final soup population: ${(avgFinalPop / soupCount).toFixed(3)}
 Average generations to stabilize: ${(avgStabilizeGens / soupCount).toFixed(3)}
 Percent of soups that were explosive: ${(amountExplosive / soupCount * 100).toFixed(3)}%
 Average final bounding box dimension (width or height) not including moving objects: ${(avgStabilizeGens / soupCount).toFixed(3)}
-`.trim() + '\n';
+`.trim();
 }

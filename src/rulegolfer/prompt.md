@@ -22,11 +22,6 @@ An INT rule is written as `B<transitions>/S<transitions>`:
     * 8: (no letters)
 * Using any letter not listed above for a given digit is a syntax error.
 * Transitions are often denoted as simply `B2c`, `B2e`, or `S3a`.
-* These are to help you understand the system, do not use them when presenting to the user:
-    * c - corner
-    * e - edge
-    * k - knight
-    * a - adjacent
 * NEVER use `B0`, it will break the system
 * NEVER use `B1c`, `B1e`, or `B2a` unless SPECIFICALLY requested to.
 * If only a number is present with no numbers after it, it means that all the transitions under that number are present.
