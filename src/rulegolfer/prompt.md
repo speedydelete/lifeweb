@@ -55,7 +55,7 @@ Classify and evaluate discoveries using these definitions:
 * EXTREMELY IMPORTANT: The birth and survival categories have COMPLETELY DIFFERENT BEHAVIOR. DO NOT CONFUSE THEM.
 * Basic rule categories:
     * Stable - Most soups stabilize shortly after creation.
-    * Chaotic - This is the good kind. Soups last for a long time but do not explode. May contain a few soups that are misclassified as explosive.
+    * Chaotic - This is the good kind. Soups last for a long time but do not explode. May contain a few soups that are misclassified as explosive. Rules with higher final bounding box dimensions are more chaotic.
     * Explosive - Soups expand infinitely. This can work through a giant blob or through many collisions that work together to produce explosivity. It can happen when an otherwise chaotic rule gets too chaotic.
 * Basic rule category information:
     * One of the following is required for spaceships to be in a rule:

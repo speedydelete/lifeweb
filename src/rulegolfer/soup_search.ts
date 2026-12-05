@@ -237,9 +237,9 @@ async function censusSoup(data: StabilizeResult, knots: Uint8Array): Promise<Sou
         }
         if (!(key.includes('spaceship') || key.includes('puffer'))) {
             minX = Math.min(minX, p.xOffset);
-            maxX = Math.min(maxX, p.xOffset + p.width);
+            maxX = Math.max(maxX, p.xOffset + p.width);
             minY = Math.min(minY, p.yOffset);
-            maxY = Math.min(maxY, p.yOffset + p.height);
+            maxY = Math.max(maxY, p.yOffset + p.height);
         }
     }
     let bbWidthNoMovingObjects = maxX - minX;
@@ -304,6 +304,6 @@ ${strObjects.join('\n')}
 Average final soup population: ${(avgFinalPop / soupCount).toFixed(3)}
 Average generations to stabilize: ${(avgStabilizeGens / soupCount).toFixed(3)}
 Percent of soups that were explosive: ${(amountExplosive / soupCount * 100).toFixed(3)}%
-Average bounding box dimension (width or height) not including moving objects: ${(avgStabilizeGens / soupCount).toFixed(3)}
+Average final bounding box dimension (width or height) not including moving objects: ${(avgStabilizeGens / soupCount).toFixed(3)}
 `.trim() + '\n';
 }
