@@ -54,6 +54,7 @@ Before passing ANY rule to a search tool, verify all of the following unless the
         * `B3a` + `B3i`
         * Any superset combining 3 or all 4 of `{B2c, B2e, B3a, B3i}`
     * These are ONLY birth transitions. Survival transitions DO NOT AFFECT THE ABILITY OF A RULE TO HAVE SPACESHIPS.
+    * Use the `get_rule_info` tool instead of manually checking whether a rule satisfies these constraints. The tool has no overhead.
 
 # 3. PATTERN CATEGORIES (SOUP SEARCH OUTPUT)
 
