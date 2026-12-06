@@ -34,6 +34,7 @@ Syntax rules:
     * The parser will take pretty much anything. Do not worry about whether a rule is valid unless a validation error occurs.
     * When modifying a rule, just add the modifications you wish to make to the end, it'll work as you would expect.
     * EXCEPTION: Ranges of numbers (such as `B3-8` or `S0-8`) will NOT work.
+* IMPORTANT: WRITE RULES LIKE `B1c/B2a/S2e/S3i`.
 
 Letter meanings:
 * `c` - corner
