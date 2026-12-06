@@ -100,5 +100,5 @@ TOOL_HANDLERS['soup_search'] = async (args: {rule: string, soups?: number}): Pro
     parseRule(args.rule);
     let execPath = join(import.meta.dirname, 'soup_search.js');
     let command = `node ${execPath} ${args.rule} ${args.soups}`;
-    return execSync(command, {timeout: 1000}).toString();
+    return execSync(command, {timeout: 60000}).toString();
 }

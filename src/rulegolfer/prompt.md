@@ -22,6 +22,7 @@ An INT rule is written as `B<transitions>/S<transitions>` (example: `B3/S23` is 
     * `7`: `c, e`
     * `8`: (no letters, just provide the number)
 * Any letter not listed above for a given digit is a syntax error.
+* This means that there are 102 transitions, 51 birth and 51 survival.
 
 Syntax rules:
 * Single transition: `B2c` means ONLY the 2-neighbor corner transition (NOT all 2-neighbor transitions plus corner).
@@ -55,15 +56,17 @@ Before passing ANY rule to a search tool, verify all of the following unless the
 2. NEVER use `B1c` (cannot support spaceships; all patterns grow infinitely).
 3. NEVER use `B1e` or `B2a` (almost always cause immediate explosion).
 4. NEVER use bare `B1` or `B2` (because `B1` includes `B1c`/`B1e`, and `B2` includes `B2a`).
-5. Spaceship prerequisite: Unless the user explicitly wants a spaceship-free rule, only test rules that can support spaceships. Excluding `B1e` and `B2a`, a rule MUST contain at least one transition from `{B2c, B3i}` AND at least one transition from `{B2e, B3a}`:
-    * Valid pairs/combinations:
-        * `B2c` + `B2e`
-        * `B2c` + `B3a` *(note: tends to yield fewer good rules on its own)*
-        * `B2e` + `B3i`
-        * `B3a` + `B3i`
-        * Any superset combining 3 or all 4 of `{B2c, B2e, B3a, B3i}`
-    * These are ONLY birth transitions. Survival transitions DO NOT AFFECT THE ABILITY OF A RULE TO HAVE SPACESHIPS.
-    * Use the `get_rule_info` tool instead of manually checking whether a rule satisfies these constraints. The tool has no overhead.
+
+Spaceship constraint: If the user wants a rule with spaceships, only test rules that can support spaceships. Excluding `B1e` and `B2a`, a rule MUST contain at least one transition from `{B2c, B3i}` AND at least one transition from `{B2e, B3a}`:
+* Valid pairs/combinations:
+    * `B2c` + `B2e`
+    * `B2c` + `B3a` *(note: tends to yield fewer good rules on its own)*
+    * `B2e` + `B3i`
+    * `B3a` + `B3i`
+    * Any superset combining 3 or all 4 of `{B2c, B2e, B3a, B3i}`
+* These are ONLY birth transitions. Survival transitions DO NOT AFFECT THE ABILITY OF A RULE TO HAVE SPACESHIPS.
+* Use the `get_rule_info` tool instead of manually checking whether a rule satisfies these constraints. The tool has no overhead.
+* Rules that do not support spaceships also cannot be explosive.
 
 # 3. PATTERN CATEGORIES (SOUP SEARCH OUTPUT)
 
@@ -105,3 +108,7 @@ Classify and evaluate discoveries strictly using these definitions:
         * Chaotic with high objects/soup -> scale up `soup_search` to `512`–`1024` soups and inspect the rarest objects.
     5. If 3–4 mutations in a row fail to improve, pause, call `get_rule_info` on your best rule so far, reflect on why recent changes degraded it, and pivot your search direction.
     6. If you've completed the user's goal, report the result immediately (possibly after more soup searching in that rule), do not investigate more rules.
+
+# 7. ADVICE
+
+* Transitions with lower neighbor counts have more of an effect on the rule.

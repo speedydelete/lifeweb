@@ -12,7 +12,7 @@ const MODEL = process.argv[2];
 
 const OPTIONS: Partial<Options> = {
     temperature: 0.3,
-    num_ctx: 262144,
+    num_ctx: 65536,
     num_predict: 4096,
 };
 
