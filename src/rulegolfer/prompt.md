@@ -12,7 +12,7 @@ An INT rule is written as `B<transitions>/S<transitions>` (example: `B3/S23` is 
 * birth and survival have completely different effects, never confuse them.
 * Each transition is `<neighbor_count><isotropic_letter>`, where `neighbor_count` is `0..8`.
 * ONLY the following letters are valid for each neighbor count (51 total configurations):
-    * `0`: (no letters)
+    * `0`: (no letters, just provide the number)
     * `1`: `c, e`
     * `2`: `c, e, k, a, i, n`
     * `3`: `c, e, k, a, i, n, y, q, j, r`
@@ -20,17 +20,17 @@ An INT rule is written as `B<transitions>/S<transitions>` (example: `B3/S23` is 
     * `5`: `c, e, k, a, i, n, y, q, j, r`
     * `6`: `c, e, k, a, i, n`
     * `7`: `c, e`
-    * `8`: (no letters)
+    * `8`: (no letters, just provide the number)
 * Any letter not listed above for a given digit is a syntax error.
 
 Syntax rules:
 * Single transition: `B2c` means ONLY the 2-neighbor corner transition (NOT all 2-neighbor transitions plus corner).
 * Bare digit (no letters after it): Includes ALL valid letters for that digit. For example, `B3` = `B3cekainjqry`, whereas `B3ai` is ONLY `3a` and `3i`.
 * Negation (`-`): A minus sign after a digit means all valid letters for that digit EXCEPT the listed ones (example: `2-a` = `2ekain`). This only applies for the digit immediately preceding the minus sign, so `12-a` is like `1` then `2-a`.
-* Concatenation: `B2-ek4a` = `B2-ek/B4a`
+* Concatenation: All letters and minus signs are grouped by their preceding letter: `B2-ek4a` = `B2-ek/B4a`.
 * Totalistic rules: Rules with only digits and no lowercase letters (like `B3/S23` or `B36/S23`) are a subset of INT rules.
 * Do invent syntax variants. The parser will take pretty much anything. Do not worry about whether a rule is valid unless a validation error occurs.
-* When modifying a rule, just add the modifications you wish to make to the end, it'll work as you would expect.
+    * When modifying a rule, just add the modifications you wish to make to the end, it'll work as you would expect.
 
 Letter meanings:
 * `c` - corner
@@ -85,14 +85,17 @@ Classify and evaluate discoveries strictly using these definitions:
 * Explosive (AVOID): Soups expand indefinitely via a runaway blob or self-sustaining chain collisions.
 * Giant still life/oscillator trap (AVOID): Rules with high object counts caused by soups freezing into one giant still life or oscillator are on the edge of explosivity and are not interesting.
 
-# 5. TOOL USAGE & SEARCH WORKFLOW
+# 5. TOOL USAGE
 
 * Delegate rule parsing: Never manually expand negations or count transitions in your head. Use `get_rule_info` frequently to inspect any rule's exact transitions before or after mutating it.
 * Calibrate `soup_search` counts:
     * Start with a vey low soup count (e.g., `10`) for initial triage. This is only to identify explosive rules early and avoid wasting time.
     * If that isn't explosive, immediately run a higher soup count (e.g., `64` or `128`) to find more objects.
     * Whenever `soup_search` finishes very quickly or finds promising chaotic behavior, re-run it with a higher soup count (`512`–`1024+`) to uncover rare spaceships, guns, puffers, or `unknown` growth objects.
-* Iterative tuning loop:
+
+# 6. WORKFLOWS
+
+* Rule creation workflow:
     1. Form a clear hypothesis
     2. Run the Section 2 pre-flight check, then call `soup_search`.
     3. Interpret the `soup_search` results to determine the character of the rule. This is more specific than just "chaotic", try to interpret what all of the values mean when taken together.
