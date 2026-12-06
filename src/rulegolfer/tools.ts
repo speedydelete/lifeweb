@@ -68,7 +68,7 @@ TOOL_HANDLERS['get_rule_info'] = async (args: {rule: string}): Promise<string> =
     let bTrsCount = trs.filter(x => x.startsWith('B')).length;
     let sTrsCount = trs.filter(x => x.startsWith('S')).length;
     lines.push(`${trs.length} total transitions (${bTrsCount} birth transitions, ${sTrsCount} survival transitions)`);
-    lines.push(`Transitions: ${trs.join(', ')}`);
+    lines.push(`Transitions: ${trs.map(x => x.replaceAll('0c', '0').replaceAll('8c', '8')).join(', ')}`);
     return lines.join('\n');
 }
 
