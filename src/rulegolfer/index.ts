@@ -125,7 +125,11 @@ async function getAndRunMessage(): Promise<boolean> {
                         if (name === 'Error') {
                             name = 'GeneralError';
                         }
-                        result = `Error: ${name}: ${error.message}`;
+                        let message = error.message;
+                        if (message.includes('ETIMEDOUT')) {
+                            message = 'Timed out';
+                        }
+                        result = `Error: ${name}: ${message}`;
                     }
                 }
             } else {

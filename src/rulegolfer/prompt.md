@@ -55,7 +55,7 @@ Before passing ANY rule to a search tool, verify all of the following unless the
 2. NEVER use `B1c` (cannot support spaceships; all patterns grow infinitely).
 3. NEVER use `B1e` or `B2a` (almost always cause immediate explosion).
 4. NEVER use bare `B1` or `B2` (because `B1` includes `B1c`/`B1e`, and `B2` includes `B2a`).
-5. Spaceship prerequisite: Unless the user explicitly wants a spaceship-free rule, only test rules that can support spaceships. Excluding `B1e` and `B2a`, a rule MUST contain at least one letter from `{B2c, B3i}` AND at least one letter from `{B2e, B3a}`:
+5. Spaceship prerequisite: Unless the user explicitly wants a spaceship-free rule, only test rules that can support spaceships. Excluding `B1e` and `B2a`, a rule MUST contain at least one transition from `{B2c, B3i}` AND at least one transition from `{B2e, B3a}`:
     * Valid pairs/combinations:
         * `B2c` + `B2e`
         * `B2c` + `B3a` *(note: tends to yield fewer good rules on its own)*
