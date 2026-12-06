@@ -52,7 +52,7 @@ TOOL_HANDLERS['get_rule_info'] = async (args: {rule: string}): Promise<string> =
     let B3i = Boolean(p.trs[0b000_000_111]);
     let lines: string[] = [];
     if (B0) {
-        return `Rule contains B0, will break the simulator`;
+        return `Rule contains B0 and will break the simulator`;
     } else if (B1c) {
         lines.push('Rule contains B1c and is definitely explosive');
     } else if (B1e) {
@@ -60,7 +60,7 @@ TOOL_HANDLERS['get_rule_info'] = async (args: {rule: string}): Promise<string> =
     } else if (B2a) {
         lines.push('Rule contains B2a and is almost certainly explosive');
     } else if ((B2c || B3i) && (B2e || B3a)) {
-        lines.push('Rule can have spaceships and could be explosive, stable, or chaotic');
+        lines.push('Rule can have spaceships');
     } else {
         lines.push('Rule cannot have spaceships and is definitely stable');
     }

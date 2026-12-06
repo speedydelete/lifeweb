@@ -11,7 +11,7 @@ import {TOOLS, TOOL_HANDLERS} from './tools.js';
 const MODEL = process.argv[2];
 
 const OPTIONS: Partial<Options> = {
-    num_ctx: 262144,
+    num_ctx: Number(process.argv[3]),
     num_predict: -1,
     temperature: 1.0,
     top_p: 0.95,
