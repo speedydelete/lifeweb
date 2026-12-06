@@ -42,6 +42,7 @@ TOOLS.push({
 
 TOOL_HANDLERS['get_rule_info'] = async (args: {rule: string}): Promise<string> => {
     let p = parseRule(args.rule);
+    let B0 = Boolean(p.trs[0b000_000_000]);
     let B1c = Boolean(p.trs[0b000_000_001]);
     let B1e = Boolean(p.trs[0b000_000_010]);
     let B2a = Boolean(p.trs[0b000_000_011]);
@@ -50,12 +51,14 @@ TOOL_HANDLERS['get_rule_info'] = async (args: {rule: string}): Promise<string> =
     let B3a = Boolean(p.trs[0b000_001_011]);
     let B3i = Boolean(p.trs[0b000_000_111]);
     let lines: string[] = [];
-    if (B1c) {
-        lines.push('Rule contains B1c');
+    if (B0) {
+        return `Rule contains B0, will break the simulator`;
+    } else if (B1c) {
+        lines.push('Rule contains B1c (certainly explosive)');
     } else if (B1e) {
-        lines.push('Rule contains B1e');
+        lines.push('Rule contains B1e (likely explosive');
     } else if (B2a) {
-        lines.push('Rule contains B2a');
+        lines.push('Rule contains B2a (likely explosive)');
     } else if ((B2c || B3i) && (B2e || B3a)) {
         lines.push('Rule can have spaceships');
     } else {
