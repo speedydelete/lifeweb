@@ -114,4 +114,4 @@ Classify and evaluate discoveries strictly using these definitions:
 
 # 7. ADVICE
 
-* Transitions with lower neighbor counts have more of an effect on the rule.
+* Higher-neighbor-count transitions are LESS powerful than lower-neighbor-count ones.
