@@ -85,8 +85,9 @@ Classify and evaluate discoveries strictly using these definitions:
 * Iterative tuning loop:
     1. Form a clear hypothesis
     2. Run the Section 2 pre-flight check, then call `soup_search`.
-    3. Diagnose the result:
+    3. Interpret the `soup_search` results to determine the character of the rule. This is more specific than just "chaotic", try to interpret what all of the values mean when taken together.
+    4. Diagnose the result:
         * Too explosive -> remove 1–2 transitions
         * Too dead/trivial -> add 1-2 transitions
         * Chaotic with high objects/soup -> scale up `soup_search` to `512`–`1024` soups and inspect the rarest objects.
-    4. If 3–4 mutations in a row fail to improve, pause, call `get_rule_info` on your best rule so far, reflect on why recent changes degraded it, and pivot your search direction.
+    5. If 3–4 mutations in a row fail to improve, pause, call `get_rule_info` on your best rule so far, reflect on why recent changes degraded it, and pivot your search direction.
