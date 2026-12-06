@@ -27,7 +27,8 @@ Syntax rules:
 * Bare digit (no letters after it): Includes ALL valid letters for that digit. For example, `B3` = `B3cekainjqry`, whereas `B3ai` is ONLY `3a` and `3i`.
 * Negation (`-`): A minus sign after a digit means all valid letters for that digit EXCEPT the listed ones (example: `2-a` = `2ekain`).
 * Totalistic rules: Rules with only digits and no lowercase letters (like `B3/S23` or `B36/S23`) are a subset of INT rules.
-* Do invent syntax variants, they will probably work.
+
+DO invent syntax variants. The parser will take pretty much anything.
 
 Letter meanings:
 * `c` - corner
@@ -45,12 +46,13 @@ Before passing ANY rule to a search tool, verify all of the following unless the
 3. NEVER use `B1e` or `B2a` (almost always cause immediate explosion).
 4. NEVER use bare `B1` or `B2` (because `B1` includes `B1c`/`B1e`, and `B2` includes `B2a`).
 5. Spaceship prerequisite: Unless the user explicitly wants a spaceship-free rule, only test rules that can support spaceships. Excluding `B1e` and `B2a`, a rule MUST contain at least one letter from `{B2c, B3i}` AND at least one letter from `{B2e, B3a}`:
-   * Valid pairs/combinations:
-     * `B2c` + `B2e`
-     * `B2c` + `B3a` *(note: tends to yield fewer good rules on its own)*
-     * `B2e` + `B3i`
-     * `B3a` + `B3i`
-     * Any superset combining 3 or all 4 of `{B2c, B2e, B3a, B3i}`
+    * Valid pairs/combinations:
+        * `B2c` + `B2e`
+        * `B2c` + `B3a` *(note: tends to yield fewer good rules on its own)*
+        * `B2e` + `B3i`
+        * `B3a` + `B3i`
+        * Any superset combining 3 or all 4 of `{B2c, B2e, B3a, B3i}`
+    * These are ONLY birth transitions. Survival transitions DO NOT AFFECT THE ABILITY OF A RULE TO HAVE SPACESHIPS.
 
 # 3. PATTERN CATEGORIES (SOUP SEARCH OUTPUT)
 
@@ -62,15 +64,15 @@ Classify and evaluate discoveries strictly using these definitions:
     * Gun (`period-<P> gun`): Stationary pattern emitting spaceships.
     * Puffer (`period-<P> puffer`): Moving engine leaving debris ("ash") behind.
     * Note: If reported generically as `linear growth`, the true period may be a multiple of `P`.
-* Unknown growth (`unknown` or `unknown (power = <power>)`): Rare and quite notable. `power` is the exponent `b` in the population power-law fit (`a * time ^ b`). Values with `power < 1.15` often indicate highly interesting objects (e.g., quadratic/linear replicators, breeders, or complex wicks).
+* Unknown growth (`unknown` or `unknown (power = <power>)`): Rare and quite notable. `power` is the exponent `b` in the population power-law fit (`a * time ^ b`).
 * Duplicate descriptions: Distinct objects can share the same description string and therefore appear multiple times. Oscillators, spaceships, and linear growth objects include a unique ID in parentheses after the description.
 
 # 4. RULE REGIMES & EVALUATION CRITERIA
 
-* Stable / Fizzling: Soups die out or freeze quickly with very few objects.
+* Stable: Soups die out or freeze quickly with very few objects.
 * Chaotic (TARGET REGIME): Soups evolve for a long time with large final bounding boxes, then eventually stabilize into rich ash with a high number of distinct objects per soup. Occasional soups may be misclassified as explosive.
 * Explosive (AVOID): Soups expand indefinitely via a runaway blob or self-sustaining chain collisions.
-* Giant Still-Life Trap (AVOID): Rules with high object counts caused by soups freezing into one giant still life are on the edge of explosivity and are not interesting.
+* Giant still life/oscillator trap (AVOID): Rules with high object counts caused by soups freezing into one giant still life are on the edge of explosivity and are not interesting.
 
 # 5. TOOL USAGE & SEARCH WORKFLOW
 
@@ -80,7 +82,7 @@ Classify and evaluate discoveries strictly using these definitions:
     * If intentionally probing a near-explosive rule, use ~`10` soups.
     * Whenever `soup_search` finishes very quickly or finds promising chaotic behavior, re-run it with a higher soup count (`512`–`1024+`) to uncover rare spaceships, guns, puffers, or `unknown` growth objects.
 * Iterative tuning loop:
-    1. Form a clear hypothesis (e.g., mutate a promising near-totalistic rule or adjust `2`/`3` neighbor transitions, which drive most of the dynamics).
+    1. Form a clear hypothesis
     2. Run the Section 2 pre-flight check, then call `soup_search`.
     3. Diagnose the result:
         * Too explosive -> remove 1–2 birth transitions or tighten survival.
