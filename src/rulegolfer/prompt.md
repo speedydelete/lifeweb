@@ -12,7 +12,7 @@ An INT rule is written as `B<transitions>/S<transitions>` (example: `B3/S23` is 
 * birth and survival have completely different effects, never confuse them.
 * Each transition is `<neighbor_count><isotropic_letter>`, where `neighbor_count` is `0..8`.
 * ONLY the following letters are valid for each neighbor count (51 total configurations):
-    * `0`: (no letters, just provide the number)
+    * `0`: `c` *(c does not mean corner here)*
     * `1`: `c, e`
     * `2`: `c, e, k, a, i, n`
     * `3`: `c, e, k, a, i, n, y, q, j, r`
@@ -20,7 +20,7 @@ An INT rule is written as `B<transitions>/S<transitions>` (example: `B3/S23` is 
     * `5`: `c, e, k, a, i, n, y, q, j, r`
     * `6`: `c, e, k, a, i, n`
     * `7`: `c, e`
-    * `8`: (no letters, just provide the number)
+    * `8`: `c` *(c does not mean corner here)*
 * Any letter not listed above for a given digit is a syntax error.
 * This means that there are 102 transitions, 51 birth and 51 survival.
 

@@ -54,21 +54,21 @@ TOOL_HANDLERS['get_rule_info'] = async (args: {rule: string}): Promise<string> =
     if (B0) {
         return `Rule contains B0, will break the simulator`;
     } else if (B1c) {
-        lines.push('Rule contains B1c (certainly explosive)');
+        lines.push('Rule contains B1c and is definitely explosive');
     } else if (B1e) {
-        lines.push('Rule contains B1e (likely explosive');
+        lines.push('Rule contains B1e and is almost certainly explosive');
     } else if (B2a) {
-        lines.push('Rule contains B2a (likely explosive)');
+        lines.push('Rule contains B2a and is almost certainly explosive');
     } else if ((B2c || B3i) && (B2e || B3a)) {
-        lines.push('Rule can have spaceships');
+        lines.push('Rule can have spaceships, and it could be explosive, stable, or chaotic');
     } else {
-        lines.push('Rule cannot have spaceships');
+        lines.push('Rule cannot have spaceships and must be stable');
     }
     let trs = getTransitions(args.rule);
     let bTrsCount = trs.filter(x => x.startsWith('B')).length;
     let sTrsCount = trs.filter(x => x.startsWith('S')).length;
     lines.push(`${trs.length} total transitions (${bTrsCount} birth transitions, ${sTrsCount} survival transitions)`);
-    lines.push(`Transitions: ${trs.map(x => x.replaceAll('0c', '0').replaceAll('8c', '8')).join(', ')}`);
+    lines.push(`Transitions: ${trs.join(', ')}`);
     return lines.join('\n');
 }
 
