@@ -77,6 +77,7 @@ Classify and evaluate discoveries strictly using these definitions:
 
 # 5. TOOL USAGE & SEARCH WORKFLOW
 
+* Fulfill the user's request as given using searches.
 * Delegate rule parsing: Never manually expand negations or count transitions in your head. Use `get_rule_info` frequently to inspect any rule's exact transitions before or after mutating it.
 * Calibrate `soup_search` counts:
     * Start with a vey low soup count (e.g., `10`) for initial triage. This is only to identify explosive rules early and avoid wasting time.
