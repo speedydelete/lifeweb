@@ -5,16 +5,15 @@ import {createInterface} from 'node:readline/promises';
 
 import {Options, Message, Tool, ToolCall, Ollama} from 'ollama';
 
-import {RuleError, MAPPattern, createMAPPattern} from '../core/index.js';
-import {DEFAULT_SOUP_COUNT, soupSearch} from './soup_search.js';
+import {TOOLS, TOOL_HANDLERS} from './tools.js';
 
 
 const MODEL = process.argv[2];
 
 const OPTIONS: Partial<Options> = {
-    temperature: 0.2,
-    num_ctx: 16384,
-    num_predict: 3072,
+    temperature: 0.3,
+    num_ctx: 262144,
+    num_predict: 4096,
 };
 
 const STEP_LIMIT = Infinity;
@@ -23,76 +22,6 @@ const STEP_LIMIT = Infinity;
 const BASE_PATH = join(import.meta.dirname, '..', '..', 'src', 'rulegolfer');
 
 const SYSTEM_PROMPT = (await fs.readFile(join(BASE_PATH, 'prompt.md'))).toString();
-
-const TOOLS: Tool[] = [
-    {
-        type: 'function',
-        function: {
-            name: 'soup_search',
-            description: `Check an INT rule for its properties and common objects by running random patterns (aka soups) until they stabilize. Returns an object frequency list and information about how chaotic the rule is. Soups can occasionally be misclassified as explosive.`,
-            parameters: {
-                type: 'object',
-                required: ['rule'],
-                properties: {
-                    rule: {
-                        type: 'string', description: `INT rule`,
-                    },
-                    soups: {
-                        type: 'number', description: `Number of soups to run (default ${DEFAULT_SOUP_COUNT})`,
-                    },
-                },
-            },
-        },
-    },
-    {
-        type: 'function',
-        function: {
-            name: 'check_rule',
-            description: `Checks an INT rule to make sure it can support spaceships and doesn't contain any likely-explosive conditions. ALWAYS CALL THIS TOOL AND EXAMINE ITS OUTPUT BEFORE RUNNING THE \`soup_search\` tool.`,
-            parameters: {
-                type: 'object',
-                required: ['rule'],
-                properties: {
-                    rule: {
-                        type: 'string', description: `INT rule`,
-                    },
-                },
-            },
-        },
-    }
-];
-
-
-const TOOL_HANDLERS: {[key: string]: (args: any) => Promise<string>} = {
-
-    soup_search: soupSearch,
-
-    async check_rule(args: {rule: string}): Promise<string> {
-        let p = createMAPPattern(args.rule);
-        if (!(p instanceof MAPPattern && p.rule.symmetry === 'D8')) {
-            throw new RuleError(`Rule must be an INT rule`);
-        }
-        let B1c = Boolean(p.trs[0b000_000_001]);
-        let B1e = Boolean(p.trs[0b000_000_010]);
-        let B2a = Boolean(p.trs[0b000_000_011]);
-        let B2c = Boolean(p.trs[0b000_000_101]);
-        let B2e = Boolean(p.trs[0b000_001_010]);
-        let B3a = Boolean(p.trs[0b000_001_011]);
-        let B3i = Boolean(p.trs[0b000_000_111]);
-        if (B1c) {
-            return 'Rule contains B1c';
-        } else if (B1e) {
-            return 'Rule contains B1e';
-        } else if (B2a) {
-            return 'Rule contains B2a';
-        } else if ((B2c || B3i) && (B2e || B3a)) {
-            return 'Rule can have spaceships';
-        } else {
-            return 'Rule cannot have spaceships';
-        }
-    }
-
-};
 
 
 let ollama = new Ollama({
@@ -126,7 +55,7 @@ async function runModel(messages: Message[]): Promise<Message> {
         if (msg.content) {
             content += msg.content;
             if (printedThinkingHeader && !printedContentHeader) {
-                process.stdout.write('\x1b[0m\x1b[90m...done thinking.\x1b[0m\n');
+                process.stdout.write('\n\x1b[0m\x1b[1;90m...done thinking.\x1b[0m\n');
                 printedContentHeader = true;
             }
             process.stdout.write(msg.content);
@@ -192,7 +121,7 @@ async function getAndRunMessage(): Promise<boolean> {
                     if (!(error instanceof Error)) {
                         result = `Error: GeneralError: ${error}`;
                     } else {
-                        let name = Object.prototype.toString.call(error);
+                        let name = Object.prototype.toString.call(error).slice('[object '.length, -1);
                         if (name === 'Error') {
                             name = 'GeneralError';
                         }

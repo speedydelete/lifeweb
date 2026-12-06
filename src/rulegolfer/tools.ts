@@ -1,5 +1,7 @@
 
-import {RuleError, MAPPattern, createMAPPattern, PatternType, getApgcode, classifyLinear, getKnots, INTSeparator, getHashsoup} from '../core/index.js';
+import {Tool} from 'ollama';
+
+import {RuleError, INT, arrayToTransitions, MAPPattern, createMAPPattern, PatternType, getApgcode, classifyLinear, getKnots, INTSeparator, getHashsoup} from '../core/index.js';
 
 
 export const DEFAULT_SOUP_COUNT = 64;
@@ -12,6 +14,72 @@ const SEPARATOR_GENERATIONS = 128;
 
 const IDENTIFY_LIMIT = 4096;
 const MAX_PERIOD_MUL = 64;
+
+
+export const TOOLS: Tool[] = [];
+export const TOOL_HANDLERS: {[key: string]: (args: any) => Promise<string>} = {};
+
+
+function parseRule(rule: string): MAPPattern {
+    let out = createMAPPattern(rule);
+    if (!(out instanceof MAPPattern && out.rule.symmetry === 'D8')) {
+        throw new RuleError(`Rule must be an INT rule`);
+    }
+    return out;
+}
+
+function getTransitions(rule: string): string[] {
+    let trs = parseRule(rule).trs;
+    let data = arrayToTransitions(trs, INT);
+    if (data === false) {
+        throw new Error('arrayToTransitions failed');
+    }
+    return data[0].map(x => 'B' + x).concat(data[1].map(x => 'S' + x));
+}
+
+
+TOOLS.push({
+    type: 'function',
+    function: {
+        name: 'get_rule_info',
+        description: `Checks an INT rule to make sure it can support spaceships and doesn't contain any likely-explosive conditions. Completes instantly, no penalty or latency, use this as often as you want. Also gets the transitions of that rule, so can be used for general utility as well as checking. ALWAYS USE THIS TO HELP YOU UNDERSTAND RULES BY GETTING THEIR TRANSITIONS. IMPORTANT: ALWAYS CALL THIS TOOL AND EXAMINE ITS OUTPUT BEFORE RUNNING THE \`soup_search\` TOOL.`,
+        parameters: {
+            type: 'object',
+            required: ['rule'],
+            properties: {
+                rule: {
+                    type: 'string',
+                    description: `INT rule`,
+                },
+            },
+        },
+    },
+});
+
+TOOL_HANDLERS['get_rule_info'] = async (args: {rule: string}): Promise<string> => {
+    let p = parseRule(args.rule);
+    let B1c = Boolean(p.trs[0b000_000_001]);
+    let B1e = Boolean(p.trs[0b000_000_010]);
+    let B2a = Boolean(p.trs[0b000_000_011]);
+    let B2c = Boolean(p.trs[0b000_000_101]);
+    let B2e = Boolean(p.trs[0b000_001_010]);
+    let B3a = Boolean(p.trs[0b000_001_011]);
+    let B3i = Boolean(p.trs[0b000_000_111]);
+    let lines: string[] = [];
+    if (B1c) {
+        lines.push('Rule contains B1c');
+    } else if (B1e) {
+        lines.push('Rule contains B1e');
+    } else if (B2a) {
+        lines.push('Rule contains B2a');
+    } else if ((B2c || B3i) && (B2e || B3a)) {
+        lines.push('Rule can have spaceships');
+    } else {
+        lines.push('Rule cannot have spaceships');
+    }
+    lines.push(`Transitions: ${getTransitions(args.rule).join(', ')}`);
+    return lines.join('\n');
+}
 
 
 let randomSoupCount = 0;
@@ -257,53 +325,83 @@ async function censusSoup(data: StabilizeResult, knots: Uint8Array): Promise<Sou
     };
 }
 
-export async function soupSearch(args: {rule: string, soups?: number}): Promise<string> {
-    let base = createMAPPattern(args.rule);
-    if (!(base instanceof MAPPattern && base.rule.symmetry === 'D8')) {
-        throw new RuleError(`Rule must be an INT rule`);
-    }
+TOOLS.push({
+    type: 'function',
+    function: {
+        name: 'soup_search',
+        description: `Check an INT rule for its properties and common objects by running random patterns (aka soups) until they stabilize. Returns an object frequency list and information about how chaotic the rule is. Soups can occasionally be misclassified as explosive. Do not run on explosive rules. Can take up to a minute of time to complete, but can also complete instantly. AFTER USING THIS TOOL, ALWAYS EVALUATE THE RESULTS TO PRODUCE AN INTERNAL DESCRIPTION OF THE RULE. USE ALL THE OUTPUT DATA.`,
+        parameters: {
+            type: 'object',
+            required: ['rule'],
+            properties: {
+                rule: {
+                    type: 'string',
+                    description: `INT rule`,
+                },
+                soups: {
+                    type: 'number',
+                    description: `Number of soups to run (default ${DEFAULT_SOUP_COUNT})`,
+                },
+            },
+        },
+    },
+});
+
+TOOL_HANDLERS['soup_search'] = async (args: {rule: string, soups?: number}): Promise<string> => {
+    let start = performance.now();
+    let base = parseRule(args.rule);
     let soupCount = args.soups ?? DEFAULT_SOUP_COUNT;
     let knots = getKnots(base.trs);
     let objects: {[key: string]: number} = {};
-    let avgFinalPop = 0;
-    let avgStabilizeGens = 0;
-    let amountExplosive = 0;
-    let avgBBNoMovingObjects = 0;
+    let totalObjectsPerSoup = 0;
+    let totalFinalPop = 0;
+    let totalStabilizeGens = 0;
+    let totalAmountExplosive = 0;
+    let totalBBNoMovingObjects = 0;
     for (let i = 0; i < soupCount; i++) {
         await Promise.resolve();
         let p = await createRandomSoup(base);
         let stabilizeData = await stabilize(p);
         p = stabilizeData.p;
         let censusData = await censusSoup(stabilizeData, knots);
-        for (let [key, value] of Object.entries(censusData.objects)) {
+        let objectList = Object.entries(censusData.objects);
+        totalObjectsPerSoup += objectList.length;
+        for (let [key, value] of objectList) {
             if (key in objects) {
                 objects[key] += value;
             } else {
                 objects[key] = value;
             }
         }
-        avgFinalPop += p.population;
+        totalFinalPop += p.population;
         let stabilizeGens = p.generation;
         if (stabilizeData.type === 'periodic' || stabilizeData.type === 'linear') {
             stabilizeGens -= stabilizeData.period * PERIOD_SECURITY;
         }
-        avgStabilizeGens += stabilizeGens;
+        totalStabilizeGens += stabilizeGens;
         if (stabilizeData.type === 'explosive') {
-            amountExplosive += 1;
+            totalAmountExplosive += 1;
         }
-        avgBBNoMovingObjects += (censusData.bbWidthNoMovingObjects + censusData.bbHeightNoMovingObjects) / 2;
+        totalBBNoMovingObjects += (censusData.bbWidthNoMovingObjects + censusData.bbHeightNoMovingObjects) / 2;
     }
     let objectsSorted = Object.entries(objects).sort((x, y) => y[1] - x[1]);
-    let strObjects: string[] = [];
-    for (let [key, value] of objectsSorted) {
-        strObjects.push(`* ${key}: ${value} occurences`);
+    let strObjects: string[];
+    if (objectsSorted.length === 0) {
+        strObjects = ['No objects found'];
+    } else {
+        strObjects = ['Objects:'];
+        for (let [key, value] of objectsSorted) {
+            strObjects.push(`* ${key}: ${value} occurences`);
+        }
     }
+    let end = performance.now();
     return `
-Objects:
+Time: ${((end - start) / 1000).toFixed(3)} seconds
 ${strObjects.join('\n')}
-Average final soup population: ${(avgFinalPop / soupCount).toFixed(3)}
-Average generations to stabilize: ${(avgStabilizeGens / soupCount).toFixed(3)}
-Percent of soups that were explosive: ${(amountExplosive / soupCount * 100).toFixed(3)}%
-Average final bounding box dimension (width or height) not including moving objects: ${(avgStabilizeGens / soupCount).toFixed(3)}
+Average objects per soup: ${(totalObjectsPerSoup / soupCount).toFixed(3)}
+Average final soup population: ${(totalFinalPop / soupCount).toFixed(3)}
+Average generations to stabilize: ${(totalStabilizeGens / soupCount).toFixed(3)}
+Percent of soups that were explosive: ${(totalAmountExplosive / soupCount * 100).toFixed(3)}%
+Average final bounding box dimension (width or height) not including moving objects: ${(totalBBNoMovingObjects / soupCount).toFixed(3)}
 `.trim();
 }

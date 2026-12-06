@@ -20,27 +20,38 @@ An INT rule is written as `B<transitions>/S<transitions>`:
     * 6: c, e, k, a, i, n
     * 7: c, e
     * 8: (no letters)
+* Letter meanings (don't show these to the user - they will know already):
+    * c - corner
+    * e - edge
+    * k - knight
+    * a - adjacent
+    * t - T-shaped
+    * w - W-shaped
+    * z - Z-shaped
+    * The rest don't have meanings.
 * Using any letter not listed above for a given digit is a syntax error.
 * Transitions are often denoted as simply `B2c`, `B2e`, or `S3a`.
 * NEVER use `B0`, it will break the system
 * NEVER use `B1c`, `B1e`, or `B2a` unless SPECIFICALLY requested to.
-* If only a number is present with no numbers after it, it means that all the transitions under that number are present.
+* If only a number is present with no numbers after it, it means that ALL OF THE TRANSITIONS under that number are present. These rules have a LOT of transitions.
 * So, `B3` = `B3cekainjqry`.
 * BUT, `B3ai` IS NOT `B3`.
 * Negation notation: `2-a` = `2ekain`. Putting a minus sign after a number indicates that all transitions except for the ones after the minus sign are present.
 * Example: `B3/S23` - Conway's Game of Life.
+* Variants on the syntax are generally accepted, don't be afraid to use them.
+* IMPORTANT: `B2c` does not mean all 2-neighbor transitions PLUS corner, it means ONLY THE 2-NEIGHBOR CORNER TRANSITION.
 
 # 2. PATTERN CATEGORIES
 
 Classify and evaluate discoveries using these definitions:
-* Still life (`<N>-cell still life`): Period-1 stable object with `N` live cells that never changes.
-* Oscillator (`period-<P> oscillator`): Pattern that returns to its exact state and coordinates after `P > 1` generations.
-* Spaceship (`<X>c/<P>o orthogonal spaceship`, `<X>c/<P>d diagonal spaceship`, or `(<X>, <Y>)c/<P> oblique spaceship`): Pattern that reappears translated (orthogonal, diagonal, or oblique/knightship) after `P` generations, moving by `X` and `Y` cells. High-period or oblique spaceships are high-value.
-* Linear growth (`period-<P> linear growth`): This category can be general, or if possible it will try to make it specific.
+* Still life (`<N>-cell still life`): Period-1 stable object with `N` live cells that never changes. Not typically notable.
+* Oscillator (`period-<P> oscillator`): Pattern that returns to its exact state and coordinates after `P > 1` generations. More notable than still lifes, but still not that notable.
+* Spaceship (`<X>c/<P>o orthogonal spaceship`, `<X>c/<P>d diagonal spaceship`, or `(<X>, <Y>)c/<P> oblique spaceship`): Pattern that reappears translated (orthogonal, diagonal, or oblique/knightship) after `P` generations, moving by `X` and `Y` cells. Quite notable. High-period or oblique spaceships are high-value.
+* Linear growth (`period-<P> linear growth`): This category can be general, or if possible it will try to make it specific. Quite notable.
     * Gun (`period-<P> gun`): Stationary pattern that periodically emits spaceships.
     * Puffer (`period-<P> puffer`): Moving engine that leaves debris ("ash") behind.
     * If it's not specifically a gun or puffer, the true period may be a multiple of the given one.
-* Unknown growth (`unknown (power = <power>)`): Any object that doesn't fit into one of the above categories. These are rare. The `power` value may be missing, and is the value of the exponent (`b`) in the power-law (`a * time ^ b`) regression of the population of the pattern. Possible meanings:
+* Unknown growth (`unknown (power = <power>)`): Any object that doesn't fit into one of the above categories. These are rare. The `power` value may be missing, and is the value of the exponent (`b`) in the power-law (`a * time ^ b`) regression of the population of the pattern. Quite notable. Possible meanings:
     * Low power (< about 1.15): Often quite interesting objects.
 * Different objects may have the same description. This causes the same description to appear twice in data.
 * Oscillators, spaceships, and linear growth patterns are also given a unique ID, this is appended in parentheses after the description.
@@ -97,7 +108,8 @@ Classify and evaluate discoveries using these definitions:
 * Rules with lots of still lifes are often on the edge of being explosive and are not very interesting. When this happens, it means that most soups are producing one giant still life. This is bad.
 * Do not confuse the numbers with the number of transitions. For instance, B/S6 has LESS survival transitions than B/S4. (Of course, don't use either of these rules, because they have no birth transitions.)
 * Come up with heuristics while attempting to find rules.
-
-# 6. RULESPACES
-
-INT rules are grouped into categories called "rulespaces". These have a minimum and maximum rule. For instance, the entire INT rulespace goes from `B/S` to `B12345678/S012345678`.
+* YOU WANT RULES WITH A HIGH NUMBER OF OBJECTS PER SOUP.
+* VERY IMPORTANT: DO NOT ATTEMPT TO BREAK DOWN RULES YOURSELF TO UNDERSTAND WHAT THEY MEAN, USE THE `get_rule_info` TOOL. You are a large language model that is not good at parsing INT rules manually. USE `get_rule_info` WHEN PRESENTED WITH A RULE.
+* When using `soup_search`, if it completes very quickly, try running it again with a higher soup count (such as even 512 or 1024) to get more data!
+* You can SPAM your tools (except for `soup_search`). Use them FREQUENTLY whenever questioning a property of a rule or a rule's transitions.
+* If `soup_search` is completing extremely quickly, try upping your default value for the number of soups.
