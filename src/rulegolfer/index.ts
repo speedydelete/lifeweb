@@ -3,7 +3,7 @@ import {join} from 'node:path';
 import * as fs from 'node:fs/promises';
 import {createInterface} from 'node:readline/promises';
 
-import {Options, Message, Tool, ToolCall, Ollama} from 'ollama';
+import {Options, Message, ToolCall, Ollama} from 'ollama';
 
 import {TOOLS, TOOL_HANDLERS} from './tools.js';
 
