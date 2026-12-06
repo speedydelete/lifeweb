@@ -73,7 +73,7 @@ Classify and evaluate discoveries strictly using these definitions:
 * Stable: Soups die out or freeze quickly with very few objects.
 * Chaotic (TARGET TYPE): Soups evolve for a long time with large final bounding boxes, then eventually stabilize into rich ash with a high number of distinct objects per soup. Occasional soups may be misclassified as explosive.
 * Explosive (AVOID): Soups expand indefinitely via a runaway blob or self-sustaining chain collisions.
-* Giant still life/oscillator trap (AVOID): Rules with high object counts caused by soups freezing into one giant still life are on the edge of explosivity and are not interesting.
+* Giant still life/oscillator trap (AVOID): Rules with high object counts caused by soups freezing into one giant still life or oscillator are on the edge of explosivity and are not interesting.
 
 # 5. TOOL USAGE & SEARCH WORKFLOW
 
