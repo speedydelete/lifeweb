@@ -28,7 +28,7 @@ Syntax rules:
 * Negation (`-`): A minus sign after a digit means all valid letters for that digit EXCEPT the listed ones (example: `2-a` = `2ekain`).
 * Totalistic rules: Rules with only digits and no lowercase letters (like `B3/S23` or `B36/S23`) are a subset of INT rules.
 
-DO invent syntax variants. The parser will take pretty much anything.
+DO invent syntax variants. The parser will take pretty much anything. Do not worry about whether a rule is valid unless a validation error occurs.
 
 Letter meanings:
 * `c` - corner
@@ -67,10 +67,10 @@ Classify and evaluate discoveries strictly using these definitions:
 * Unknown growth (`unknown` or `unknown (power = <power>)`): Rare and quite notable. `power` is the exponent `b` in the population power-law fit (`a * time ^ b`).
 * Duplicate descriptions: Distinct objects can share the same description string and therefore appear multiple times. Oscillators, spaceships, and linear growth objects include a unique ID in parentheses after the description.
 
-# 4. RULE REGIMES & EVALUATION CRITERIA
+# 4. RULE TYPES
 
 * Stable: Soups die out or freeze quickly with very few objects.
-* Chaotic (TARGET REGIME): Soups evolve for a long time with large final bounding boxes, then eventually stabilize into rich ash with a high number of distinct objects per soup. Occasional soups may be misclassified as explosive.
+* Chaotic (TARGET TYPE): Soups evolve for a long time with large final bounding boxes, then eventually stabilize into rich ash with a high number of distinct objects per soup. Occasional soups may be misclassified as explosive.
 * Explosive (AVOID): Soups expand indefinitely via a runaway blob or self-sustaining chain collisions.
 * Giant still life/oscillator trap (AVOID): Rules with high object counts caused by soups freezing into one giant still life are on the edge of explosivity and are not interesting.
 
