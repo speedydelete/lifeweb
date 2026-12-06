@@ -14,6 +14,9 @@ const MAX_PERIOD_MUL = 64;
 
 
 export function parseRule(rule: string): MAPPattern {
+    if (rule.match(/\d-\d/)) {
+        throw new RuleError('Ranges are not allowed');
+    }
     let out = createMAPPattern(rule);
     if (!(out instanceof MAPPattern && out.rule.symmetry === 'D8')) {
         throw new RuleError(`Rule must be an INT rule`);
