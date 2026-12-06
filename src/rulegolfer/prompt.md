@@ -26,17 +26,26 @@ An INT rule is written as `B<transitions>/S<transitions>` (example: `B3/S23` is 
 Syntax rules:
 * Single transition: `B2c` means ONLY the 2-neighbor corner transition (NOT all 2-neighbor transitions plus corner).
 * Bare digit (no letters after it): Includes ALL valid letters for that digit. For example, `B3` = `B3cekainjqry`, whereas `B3ai` is ONLY `3a` and `3i`.
-* Negation (`-`): A minus sign after a digit means all valid letters for that digit EXCEPT the listed ones (example: `2-a` = `2ekain`).
+* Negation (`-`): A minus sign after a digit means all valid letters for that digit EXCEPT the listed ones (example: `2-a` = `2ekain`). This only applies for the digit immediately preceding the minus sign, so `12-a` is like `1` then `2-a`.
+* Concatenation: `B2-ek4a` = `B2-ek/B4a`
 * Totalistic rules: Rules with only digits and no lowercase letters (like `B3/S23` or `B36/S23`) are a subset of INT rules.
-
-DO invent syntax variants. The parser will take pretty much anything. Do not worry about whether a rule is valid unless a validation error occurs.
+* Do invent syntax variants. The parser will take pretty much anything. Do not worry about whether a rule is valid unless a validation error occurs.
+* When modifying a rule, just add the modifications you wish to make to the end, it'll work as you would expect.
 
 Letter meanings:
 * `c` - corner
 * `e` - edge
 * `k` - knight
 * `a` - adjacent
-* `t`, `w`, `z` - (that letter)-shaped
+* `i` - I-shaped
+* `n` - diagonal
+* `y` - Y-shaped
+* `q` - Q-shaped
+* `j` - J-shaped
+* `r` - R-shaped
+* `t` - T-shaped
+* `w` - W-shaped
+* `z` - Z-shaped
 * Don't share these with the user; the user already knows them.
 
 # 2. HARD CONSTRAINTS (PRE-FLIGHT RULE CHECK)
@@ -92,3 +101,4 @@ Classify and evaluate discoveries strictly using these definitions:
         * Too dead/trivial -> add 1-2 transitions
         * Chaotic with high objects/soup -> scale up `soup_search` to `512`–`1024` soups and inspect the rarest objects.
     5. If 3–4 mutations in a row fail to improve, pause, call `get_rule_info` on your best rule so far, reflect on why recent changes degraded it, and pivot your search direction.
+    6. If you've completed the user's goal, report the result immediately (possibly after more soup searching in that rule), do not investigate more rules.
