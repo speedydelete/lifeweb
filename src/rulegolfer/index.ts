@@ -11,9 +11,14 @@ import {TOOLS, TOOL_HANDLERS} from './tools.js';
 const MODEL = process.argv[2];
 
 const OPTIONS: Partial<Options> = {
-    temperature: 0.3,
     num_ctx: 65536,
-    num_predict: 4096,
+    num_predict: -1,
+    temperature: 1.0,
+    top_p: 0.95,
+    top_k: 20,
+    min_p: 0.0,
+    repeat_penalty: 1.0,
+    presence_penalty: 0.0,
 };
 
 const STEP_LIMIT = Infinity;

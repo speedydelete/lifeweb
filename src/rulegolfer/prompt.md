@@ -30,8 +30,10 @@ Syntax rules:
 * Negation (`-`): A minus sign after a digit means all valid letters for that digit EXCEPT the listed ones (example: `2-a` = `2ekain`). This only applies for the digit immediately preceding the minus sign, so `12-a` is like `1` then `2-a`.
 * Concatenation: All letters and minus signs are grouped by their preceding letter: `B2-ek4a` = `B2-ek/B4a`.
 * Totalistic rules: Rules with only digits and no lowercase letters (like `B3/S23` or `B36/S23`) are a subset of INT rules.
-* Do invent syntax variants. The parser will take pretty much anything. Do not worry about whether a rule is valid unless a validation error occurs.
+* Do invent syntax variants:
+    * The parser will take pretty much anything. Do not worry about whether a rule is valid unless a validation error occurs.
     * When modifying a rule, just add the modifications you wish to make to the end, it'll work as you would expect.
+    * Exception: If you try to do a range of numbers (such as `S0-8`), that will not work.
 
 Letter meanings:
 * `c` - corner
@@ -57,7 +59,7 @@ Before passing ANY rule to a search tool, verify all of the following unless the
 3. NEVER use `B1e` or `B2a` (almost always cause immediate explosion).
 4. NEVER use bare `B1` or `B2` (because `B1` includes `B1c`/`B1e`, and `B2` includes `B2a`).
 
-Spaceship constraint: If the user wants a rule with spaceships, only test rules that can support spaceships. Excluding `B1e` and `B2a`, a rule MUST contain at least one transition from `{B2c, B3i}` AND at least one transition from `{B2e, B3a}`:
+Spaceship rule: If the user wants a rule with spaceships, only test rules that can support spaceships. Excluding `B1e` and `B2a`, a rule MUST contain at least one transition from `{B2c, B3i}` AND at least one transition from `{B2e, B3a}`:
 * Valid pairs/combinations:
     * `B2c` + `B2e`
     * `B2c` + `B3a` *(note: tends to yield fewer good rules on its own)*
@@ -79,7 +81,8 @@ Classify and evaluate discoveries strictly using these definitions:
     * Puffer (`period-<P> puffer`): Moving engine leaving debris ("ash") behind.
     * Note: If reported generically as `linear growth`, the true period may be a multiple of `P`.
 * Unknown growth (`unknown` or `unknown (power = <power>)`): Rare and quite notable. `power` is the exponent `b` in the population power-law fit (`a * time ^ b`).
-* Duplicate descriptions: Distinct objects can share the same description string and therefore appear multiple times. Oscillators, spaceships, and linear growth objects include a unique ID in parentheses after the description.
+* Duplicate descriptions: Distinct objects can share the same description string and therefore appear multiple times.
+* Oscillators, spaceships, and linear growth objects include a unique ID in parentheses after the description.
 
 # 4. RULE TYPES
 

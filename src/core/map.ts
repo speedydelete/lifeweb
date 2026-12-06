@@ -574,6 +574,7 @@ export function unparseMAP(trs: Uint8Array, states: number): string {
 
 /** Parses all notations for MAP rules. */
 export function parseMAPRuleFull(rule: string): {trs: Uint8Array, states: number} {
+    rule = rule.replaceAll(/\s/g, '');
     let trs = new Uint8Array(512);
     let states = 2;
     let nhLetter: keyof typeof INT_SPECS = 'M';

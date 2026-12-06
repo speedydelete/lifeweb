@@ -261,55 +261,55 @@ function addConduitObject(key: string, code: string, x: number, y: number, gens:
     }
 }
 
-for (let [key, value] of Object.entries(CONDUIT_OBJECTS)) {
-    addConduitObject(key, value[1], value[2], value[3]);
-}
+// for (let [key, value] of Object.entries(CONDUIT_OBJECTS)) {
+//     addConduitObject(key, value[1], value[2], value[3]);
+// }
 
-for (let [key, value] of Object.entries(OTHER_CONDUIT_OBJECTS)) {
-    addConduitObject(value[0], key, value[1], value[2], value[4], value[3]);
-}
+// for (let [key, value] of Object.entries(OTHER_CONDUIT_OBJECTS)) {
+//     addConduitObject(value[0], key, value[1], value[2], value[4], value[3]);
+// }
 
 let smallObjectFates: {[key: string]: (false | string | (typeof GLIDERS)[string])[]} = {};
-for (let [width, height] of SMALL_OBJECT_DIMENSIONS) {
-    let size = height * width;
-    let p = base.copy();
-    let value: (typeof smallObjectFates)[string] = [];
-    for (let i = 0; i < 2**size; i++) {
-        p.width = width;
-        p.height = height;
-        p.size = size;
-        p.data = new Uint8Array(size);
-        for (let j = 0; j < size; j++) {
-            p.data[j] = (i & (1 << j)) >> j;
-        }
-        if (p.population < 3) {
-            value.push(false);
-            continue;
-        }
-        if (width === 3 && height === 3 && p.data.join('') in GLIDERS) {
-            value.push(GLIDERS[p.data.join('')]);
-            continue;
-        }
-        p.runGeneration();
-        if (p.population < 3) {
-            value.push(false);
-            continue;
-        } else if (p.width === width && p.height === height && p.data.every((x, j) => x === ((i & (1 << j)) >> j))) {
-            value.push(`xs${p.population}_${p.shrinkToFit().toCanonicalApgcode()}`);
-            continue;
-        }
-        p.runGeneration();
-        if (p.population < 3) {
-            value.push(false);
-            continue;
-        } else if (p.width === width && p.height === height && p.data.every((x, j) => x === ((i & (1 << j)) >> j))) {
-            value.push(`xp2_${p.shrinkToFit().toCanonicalApgcode(2)}`);
-            continue;
-        }
-        value.push(false);
-    }
-    smallObjectFates[String(width) + String(height)] = value;
-}
+// for (let [width, height] of SMALL_OBJECT_DIMENSIONS) {
+//     let size = height * width;
+//     let p = base.copy();
+//     let value: (typeof smallObjectFates)[string] = [];
+//     for (let i = 0; i < 2**size; i++) {
+//         p.width = width;
+//         p.height = height;
+//         p.size = size;
+//         p.data = new Uint8Array(size);
+//         for (let j = 0; j < size; j++) {
+//             p.data[j] = (i & (1 << j)) >> j;
+//         }
+//         if (p.population < 3) {
+//             value.push(false);
+//             continue;
+//         }
+//         if (width === 3 && height === 3 && p.data.join('') in GLIDERS) {
+//             value.push(GLIDERS[p.data.join('')]);
+//             continue;
+//         }
+//         p.runGeneration();
+//         if (p.population < 3) {
+//             value.push(false);
+//             continue;
+//         } else if (p.width === width && p.height === height && p.data.every((x, j) => x === ((i & (1 << j)) >> j))) {
+//             value.push(`xs${p.population}_${p.shrinkToFit().toCanonicalApgcode()}`);
+//             continue;
+//         }
+//         p.runGeneration();
+//         if (p.population < 3) {
+//             value.push(false);
+//             continue;
+//         } else if (p.width === width && p.height === height && p.data.every((x, j) => x === ((i & (1 << j)) >> j))) {
+//             value.push(`xp2_${p.shrinkToFit().toCanonicalApgcode(2)}`);
+//             continue;
+//         }
+//         value.push(false);
+//     }
+//     smallObjectFates[String(width) + String(height)] = value;
+// }
 
 
 export function catalystsAreFine(p: MAPPattern, cats: Catalyst[]): boolean {
