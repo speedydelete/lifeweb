@@ -74,7 +74,7 @@ TOOLS.push({
     type: 'function',
     function: {
         name: 'soup_search',
-        description: `Check an INT rule for its properties and common objects by running random patterns (aka soups) until they stabilize (specifically, 16x16 random patterns are run). Returns an object frequency list and information about how chaotic the rule is. Soups can occasionally be misclassified as explosive. Time limit of approximately 1 minute.`,
+        description: `Check an INT rule for its properties and common objects by running random patterns (aka soups) until they stabilize (specifically, 16x16 random patterns are run). Returns an object frequency list and information about how chaotic the rule is. Soups can occasionally be misclassified as explosive. Time limit of approximately 1 minute, this can be exceeded either by explosive rules or by passing too many soups.`,
         parameters: {
             type: 'object',
             required: ['rule', 'soups'],
