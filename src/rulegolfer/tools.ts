@@ -42,7 +42,7 @@ TOOLS.push({
     type: 'function',
     function: {
         name: 'get_rule_info',
-        description: `Checks an INT rule to make sure it can support spaceships and doesn't contain any likely-explosive conditions. Completes instantly, no penalty or latency, use this as often as you want. Also gets the transitions of that rule, so can be used for general utility as well as checking. IMPORTANT: ALWAYS CALL THIS TOOL AND EXAMINE ITS OUTPUT BEFORE RUNNING THE \`soup_search\` TOOL.`,
+        description: `Checks an INT rule to make sure it can support spaceships and doesn't contain any likely-explosive conditions, and gets information about its transitions. Completes instantly, no penalty or latency, use this as often as you want. Also gets the transitions of that rule, so can be used for general utility as well as checking. IMPORTANT: ALWAYS CALL THIS TOOL AND EXAMINE ITS OUTPUT BEFORE RUNNING THE \`soup_search\` TOOL.`,
         parameters: {
             type: 'object',
             required: ['rule'],
@@ -77,7 +77,11 @@ TOOL_HANDLERS['get_rule_info'] = async (args: {rule: string}): Promise<string> =
     } else {
         lines.push('Rule cannot have spaceships');
     }
-    lines.push(`Transitions: ${getTransitions(args.rule).join(', ')}`);
+    let trs = getTransitions(args.rule);
+    let bTrsCount = trs.filter(x => x.startsWith('B')).length;
+    let sTrsCount = trs.filter(x => x.startsWith('S')).length;
+    lines.push(`${trs.length} total transitions (${bTrsCount} birth transitions, ${sTrsCount} survival transitions)`);
+    lines.push(`Transitions: ${trs.join(', ')}`);
     return lines.join('\n');
 }
 
@@ -329,7 +333,7 @@ TOOLS.push({
     type: 'function',
     function: {
         name: 'soup_search',
-        description: `Check an INT rule for its properties and common objects by running random patterns (aka soups) until they stabilize. Returns an object frequency list and information about how chaotic the rule is. Soups can occasionally be misclassified as explosive. Do not run on explosive rules. Can take up to a minute of time to complete, but can also complete instantly.`,
+        description: `Check an INT rule for its properties and common objects by running random patterns (aka soups) until they stabilize. Returns an object frequency list and information about how chaotic the rule is. Soups can occasionally be misclassified as explosive. Can take up to a minute of time to complete, but can also complete instantly.`,
         parameters: {
             type: 'object',
             required: ['rule'],

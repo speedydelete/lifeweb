@@ -78,8 +78,8 @@ Classify and evaluate discoveries strictly using these definitions:
 
 * Delegate rule parsing: Never manually expand negations or count transitions in your head. Use `get_rule_info` frequently to inspect any rule's exact transitions before or after mutating it.
 * Calibrate `soup_search` counts:
-    * Start with a moderate soup count (e.g., `64`–`128`) for initial triage.
-    * If intentionally probing a near-explosive rule, use ~`10` soups.
+    * Start with a vey low soup count (e.g., `10`) for initial triage. This is only to identify explosive rules early and avoid wasting time.
+    * If that isn't explosive, immediately run a higher soup count (e.g., `64` or `128`) to find more objects.
     * Whenever `soup_search` finishes very quickly or finds promising chaotic behavior, re-run it with a higher soup count (`512`–`1024+`) to uncover rare spaceships, guns, puffers, or `unknown` growth objects.
 * Iterative tuning loop:
     1. Form a clear hypothesis
