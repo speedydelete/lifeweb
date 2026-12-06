@@ -42,7 +42,7 @@ TOOLS.push({
     type: 'function',
     function: {
         name: 'get_rule_info',
-        description: `Checks an INT rule to make sure it can support spaceships and doesn't contain any likely-explosive conditions. Completes instantly, no penalty or latency, use this as often as you want. Also gets the transitions of that rule, so can be used for general utility as well as checking. ALWAYS USE THIS TO HELP YOU UNDERSTAND RULES BY GETTING THEIR TRANSITIONS. IMPORTANT: ALWAYS CALL THIS TOOL AND EXAMINE ITS OUTPUT BEFORE RUNNING THE \`soup_search\` TOOL.`,
+        description: `Checks an INT rule to make sure it can support spaceships and doesn't contain any likely-explosive conditions. Completes instantly, no penalty or latency, use this as often as you want. Also gets the transitions of that rule, so can be used for general utility as well as checking. IMPORTANT: ALWAYS CALL THIS TOOL AND EXAMINE ITS OUTPUT BEFORE RUNNING THE \`soup_search\` TOOL.`,
         parameters: {
             type: 'object',
             required: ['rule'],
@@ -329,7 +329,7 @@ TOOLS.push({
     type: 'function',
     function: {
         name: 'soup_search',
-        description: `Check an INT rule for its properties and common objects by running random patterns (aka soups) until they stabilize. Returns an object frequency list and information about how chaotic the rule is. Soups can occasionally be misclassified as explosive. Do not run on explosive rules. Can take up to a minute of time to complete, but can also complete instantly. AFTER USING THIS TOOL, ALWAYS EVALUATE THE RESULTS TO PRODUCE AN INTERNAL DESCRIPTION OF THE RULE. USE ALL THE OUTPUT DATA.`,
+        description: `Check an INT rule for its properties and common objects by running random patterns (aka soups) until they stabilize. Returns an object frequency list and information about how chaotic the rule is. Soups can occasionally be misclassified as explosive. Do not run on explosive rules. Can take up to a minute of time to complete, but can also complete instantly.`,
         parameters: {
             type: 'object',
             required: ['rule'],
