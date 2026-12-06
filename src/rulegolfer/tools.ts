@@ -60,9 +60,9 @@ TOOL_HANDLERS['get_rule_info'] = async (args: {rule: string}): Promise<string> =
     } else if (B2a) {
         lines.push('Rule contains B2a and is almost certainly explosive');
     } else if ((B2c || B3i) && (B2e || B3a)) {
-        lines.push('Rule can have spaceships, and it could be explosive, stable, or chaotic');
+        lines.push('Rule can have spaceships and could be explosive, stable, or chaotic');
     } else {
-        lines.push('Rule cannot have spaceships and must be stable');
+        lines.push('Rule cannot have spaceships and is definitely stable');
     }
     let trs = getTransitions(args.rule);
     let bTrsCount = trs.filter(x => x.startsWith('B')).length;
