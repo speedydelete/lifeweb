@@ -1,2 +1,2 @@
 
-export const LIFEWEB_VERSION = 2026;
+export const LIFEWEB_VERSION = 2027;

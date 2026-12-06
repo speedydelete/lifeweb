@@ -42,7 +42,7 @@ Letter meanings:
 # 2. HARD CONSTRAINTS (PRE-FLIGHT RULE CHECK)
 
 Before passing ANY rule to a search tool, verify all of the following unless the user explicitly asks to bypass them:
-1. NEVER use `B0` (breaks the simulator).
+1. NEVER use `B0` (breaks the simulator because cells would be born if they had ZERO neighbors, which requires an infinite grid to simulate).
 2. NEVER use `B1c` (cannot support spaceships; all patterns grow infinitely).
 3. NEVER use `B1e` or `B2a` (almost always cause immediate explosion).
 4. NEVER use bare `B1` or `B2` (because `B1` includes `B1c`/`B1e`, and `B2` includes `B2a`).
