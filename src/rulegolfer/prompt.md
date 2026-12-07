@@ -96,13 +96,13 @@ Classify and evaluate discoveries strictly using these definitions:
 
 * Delegate rule parsing: Never manually expand negations or count transitions in your head. Use `get_rule_info` frequently to inspect any rule's exact transitions before or after mutating it.
 * Calibrate `soup_search` counts:
-    * Start with a vey low soup count (e.g., `10`) for initial triage. This is only to identify explosive rules early and avoid wasting time.
-    * If that isn't explosive, immediately run a higher soup count (e.g., `64` or `128`) to find more objects.
+    * Start with a medium soup count (e.g., `64` or `128`) for initial triage.
     * Whenever `soup_search` finishes very quickly or finds promising chaotic behavior, re-run it with a higher soup count (`512`–`1024+`) to uncover rare spaceships, guns, puffers, or `unknown` growth objects.
 
 # 6. WORKFLOWS
 
-* Rule creation workflow:
+* At the start, ALWAYS create several potential ideas for search methods to satisfy the request, do not do the first thing you think of.
+* Rule creation or modification workflow:
     1. Form a clear hypothesis
     2. Run the Section 2 pre-flight check, then call `soup_search`.
     3. Interpret the `soup_search` results to determine the character of the rule. This is more specific than just "chaotic", try to interpret what all of the values mean when taken together.
@@ -110,8 +110,9 @@ Classify and evaluate discoveries strictly using these definitions:
         * Too explosive -> remove 1–2 transitions
         * Too dead/trivial -> add 1-2 transitions
         * Chaotic with high objects/soup -> scale up `soup_search` to `512`–`1024` soups and inspect the rarest objects.
-    5. If 3–4 mutations in a row fail to improve, pause, call `get_rule_info` on your best rule so far, reflect on why recent changes degraded it, and pivot your search direction.
-    6. If you've completed the user's goal, report the result immediately (possibly after more soup searching in that rule), do not investigate more rules.
+    5. If several mutations in a row fail to improve, pause, call `get_rule_info` on your best rule so far, reflect on why recent changes degraded it, and pivot your search direction.
+    6. If you've been failing consistently with a given search method, switch to a different one.
+    7. If you've completed the user's goal, report the result immediately (possibly after more soup searching in that rule), do not investigate more rules.
 
 # 7. ADVICE
 
