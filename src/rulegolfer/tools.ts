@@ -86,18 +86,17 @@ TOOLS.push({
                 description: `INT rule`,
             },
             soups: {
-                type: 'number',
+                type: 'soups',
                 description: `Number of soups to run`,
             },
         },
     },
 });
 
-TOOL_HANDLERS['soup_search'] = async (args: {rule: string, soups?: number}): Promise<string> => {
+TOOL_HANDLERS['soup_search'] = async (args: {rule: string, soups: number}): Promise<string> => {
     // make sure it doesn't error
     parseRule(args.rule);
     let execPath = join(import.meta.dirname, 'soup_search.js');
-    let command = `node ${execPath} ${args.rule} ${args.soups}`;
-    let {stdout, stderr} = await execFileAsync(command, {timeout: 60000});
+    let {stdout, stderr} = await execFileAsync(process.execPath, [execPath, args.rule, String(args.soups)], {timeout: 60000});
     return stdout + '\n' + stderr;
 }

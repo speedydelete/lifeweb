@@ -40,7 +40,11 @@ async function runModel(messages: Message[]): Promise<Message> {
         options: OPTIONS,
         tools: TOOLS.map(tool => ({
             type: 'function',
-            function: tool,
+            function: {
+                name: tool.name,
+                description: tool.description,
+                parameters: tool.inputSchema as any,
+            },
         })),
         think: true,
         stream: true,
