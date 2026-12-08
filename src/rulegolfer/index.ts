@@ -6,6 +6,7 @@ import {createInterface} from 'node:readline/promises';
 import {Options, Message, ToolCall, Ollama} from 'ollama';
 
 import {TOOLS, TOOL_HANDLERS} from './tools.js';
+import {Tool} from '@modelcontextprotocol/server';
 
 
 const MODEL = process.argv[2];
@@ -37,7 +38,10 @@ async function runModel(messages: Message[]): Promise<Message> {
     let stream = await ollama.chat({
         model: MODEL,
         options: OPTIONS,
-        tools: TOOLS,
+        tools: TOOLS.map(tool => ({
+            type: 'function',
+            function: tool,
+        })),
         think: true,
         stream: true,
         messages,

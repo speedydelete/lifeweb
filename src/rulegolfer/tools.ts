@@ -1,14 +1,18 @@
 
 import {join} from 'node:path';
-import {execSync} from 'node:child_process';
+import {promisify} from 'node:util';
+import {execFile} from 'node:child_process';
 
+import {HandlerResultTypeMap} from '@modelcontextprotocol/server';
 import {Tool} from 'ollama';
 
 import {INT, arrayToTransitions} from '../core/index.js';
 import {parseRule} from './soup_search.js';
 
+let execFileAsync = promisify(execFile);
 
-export const TOOLS: Tool[] = [];
+
+export const TOOLS: HandlerResultTypeMap['tools/list']['tools'][number][] = [];
 export const TOOL_HANDLERS: {[key: string]: (args: any) => Promise<string>} = {};
 
 
@@ -23,18 +27,15 @@ function getTransitions(rule: string): string[] {
 
 
 TOOLS.push({
-    type: 'function',
-    function: {
-        name: 'get_rule_info',
-        description: `Checks an INT rule to make sure it can support spaceships and doesn't contain any likely-explosive conditions, and gets information about its transitions. Completes instantly, no penalty or latency, use this as often as you want. Also gets the transitions of that rule, so can be used for general utility as well as checking. IMPORTANT: ALWAYS CALL THIS TOOL AND EXAMINE ITS OUTPUT BEFORE RUNNING THE \`soup_search\` TOOL.`,
-        parameters: {
-            type: 'object',
-            required: ['rule'],
-            properties: {
-                rule: {
-                    type: 'string',
-                    description: `INT rule`,
-                },
+    name: 'get_rule_info',
+    description: `Checks an INT rule to make sure it can support spaceships and doesn't contain any likely-explosive conditions, and gets information about its transitions. Completes instantly, no penalty or latency, use this as often as you want. Also gets the transitions of that rule, so can be used for general utility as well as checking. IMPORTANT: ALWAYS CALL THIS TOOL AND EXAMINE ITS OUTPUT BEFORE RUNNING THE \`soup_search\` TOOL.`,
+    inputSchema: {
+        type: 'object',
+        required: ['rule'],
+        properties: {
+            rule: {
+                type: 'string',
+                description: `INT rule`,
             },
         },
     },
@@ -74,22 +75,19 @@ TOOL_HANDLERS['get_rule_info'] = async (args: {rule: string}): Promise<string> =
 
 
 TOOLS.push({
-    type: 'function',
-    function: {
-        name: 'soup_search',
-        description: `Check an INT rule for its properties and common objects by running random patterns (aka soups) until they stabilize (specifically, 16x16 random patterns are run). Returns an object frequency list and information about how chaotic the rule is. Soups can occasionally be misclassified as explosive. Time limit of approximately 1 minute, this can be exceeded either by explosive rules or by passing too many soups.`,
-        parameters: {
-            type: 'object',
-            required: ['rule', 'soups'],
-            properties: {
-                rule: {
-                    type: 'string',
-                    description: `INT rule`,
-                },
-                soups: {
-                    type: 'number',
-                    description: `Number of soups to run`,
-                },
+    name: 'soup_search',
+    description: `Check an INT rule for its properties and common objects by running random patterns (aka soups) until they stabilize (specifically, 16x16 random patterns are run). Returns an object frequency list and information about how chaotic the rule is. Soups can occasionally be misclassified as explosive. Time limit of approximately 1 minute, this can be exceeded either by explosive rules or by passing too many soups.`,
+    inputSchema: {
+        type: 'object',
+        required: ['rule', 'soups'],
+        properties: {
+            rule: {
+                type: 'string',
+                description: `INT rule`,
+            },
+            soups: {
+                type: 'number',
+                description: `Number of soups to run`,
             },
         },
     },
@@ -100,5 +98,6 @@ TOOL_HANDLERS['soup_search'] = async (args: {rule: string, soups?: number}): Pro
     parseRule(args.rule);
     let execPath = join(import.meta.dirname, 'soup_search.js');
     let command = `node ${execPath} ${args.rule} ${args.soups}`;
-    return execSync(command, {timeout: 60000}).toString();
+    let {stdout, stderr} = await execFileAsync(command, {timeout: 60000});
+    return stdout + '\n' + stderr;
 }

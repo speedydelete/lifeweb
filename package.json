@@ -12,6 +12,7 @@
     ],
     "dependencies": {
         "@babel/parser": "^8.0.4",
+        "@modelcontextprotocol/server": "^2.4.0",
         "ollama": "^0.6.4"
     },
     "devDependencies": {
