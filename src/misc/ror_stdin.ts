@@ -8,7 +8,7 @@ let base = createPattern('B3/S23');
 
 let data = readFileSync(process.argv[2]).toString();
 
-for (let line of data.split('\n').slice(1)) {
+for (let line of data.split('\n')) {
     line = line.replaceAll('"', '');
     if (line.startsWith('x')) {
         let index = line.indexOf('_');
